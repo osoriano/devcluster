@@ -17,7 +17,7 @@ spec:
     dockerContextDir: "client" # Defaults to "" (root)
     volumeMounts:
     - name: waves-client-web
-      mountPath: /repo/client/packages/waves-client-web/src/config
+      mountPath: /repo/client/src/config
     volumes:
     - name: waves-client-web
       secret:
