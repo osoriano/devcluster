@@ -1,0 +1,21 @@
+#
+# PR flow for osoriano/vidspeed
+#
+apiVersion: workflows.jettisonproj.io/v1alpha1
+kind: Flow
+metadata:
+  namespace: osoriano
+  name: vidspeed-github-pr
+spec:
+  # activeDeadlineSeconds: 900 # Defaults to 900 (15m) for pr build
+  triggers:
+  - triggerSource: GitHubPullRequest
+    repoUrl: "https://github.com/osoriano/vidspeed.git"
+    # pullRequestEvents: [] # Defaults to opened, reopened, synchronize
+  steps:
+  - stepSource: DockerBuildTest
+    # dockerfilePath: Dockerfile # Defaults to Dockerfile
+    # dockerContextDir: "" # Defaults to "" (root)
+    artifacts:
+    - key: web-ext-artifacts.tar.gz
+      path: /web-ext-artifacts.tar.gz

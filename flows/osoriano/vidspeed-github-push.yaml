@@ -1,0 +1,23 @@
+#
+# Push flow for osoriano/vidspeed
+#
+apiVersion: workflows.jettisonproj.io/v1alpha1
+kind: Flow
+metadata:
+  namespace: osoriano
+  name: vidspeed-github-push
+spec:
+  # activeDeadlineSeconds: 3600 # Defaults to 3600 (1h) for push build
+  triggers:
+  - triggerName: github-push
+    triggerSource: GitHubPush
+    repoUrl: "https://github.com/osoriano/vidspeed.git"
+    # baseRef: "main" # Defaults to main
+  steps:
+  - stepName: docker-build-test-publish
+    stepSource: DockerBuildTestPublish
+    # dockerfilePath: Dockerfile # Defaults to Dockerfile
+    # dockerContextDir: "" # Defaults to "" (root)
+    artifacts:
+    - key: web-ext-artifacts.tar.gz
+      path: /web-ext-artifacts.tar.gz

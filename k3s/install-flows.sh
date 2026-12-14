@@ -25,6 +25,13 @@ install-deploy-steps() {
   kubectl apply --server-side -n jettisonproj -f ./flows/jettisonproj/deploy-steps-github-push.yaml
 }
 
+install-vidspeed() {
+  kubectl create namespace osoriano --dry-run=client -o yaml | kubectl apply --server-side -f -
+
+  echo "Install vidspeed flows"
+  kubectl apply --server-side -n osoriano -f ./flows/vidspeed
+}
+
 install-wavesmp() {
   kubectl create namespace wavesmp --dry-run=client -o yaml | kubectl apply --server-side -f -
 
@@ -65,6 +72,7 @@ install-jettison-controller() {
 # Install flows
 install-rollouts-demo
 install-deploy-steps
+install-vidspeed
 install-wavesmp
 install-jettison-ui
 install-jettison-controller
