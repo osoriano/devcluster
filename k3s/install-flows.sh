@@ -29,7 +29,8 @@ install-vidspeed() {
   kubectl create namespace osoriano --dry-run=client -o yaml | kubectl apply --server-side -f -
 
   echo "Install vidspeed flows"
-  kubectl apply --server-side -n osoriano -f ./flows/vidspeed
+  kubectl apply --server-side -n osoriano -f ./flows/osoriano/vidspeed-github-pr.yaml
+  kubectl apply --server-side -n osoriano -f ./flows/osoriano/vidspeed-github-push.yaml
 }
 
 install-wavesmp() {
