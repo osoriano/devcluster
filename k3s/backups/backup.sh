@@ -46,7 +46,7 @@ kubectl --namespace argocd get secrets argocd-initial-admin-secret argocd-readon
   | grep -v -e 'creationTimestamp: ' -e 'resourceVersion: ' -e 'uid: ' \
   > "${UPLOAD_DIR}/certs/argocd-secrets.yaml"
 # Back up secrets related to jettisonproj (e.g. github and docker push)
-kubectl --namespace jettisonproj get secrets github-access github-key regcred s3-access argocd-jettisonproj-secret -o yaml \
+kubectl --namespace jettisonproj get secrets github-key regcred s3-access argocd-jettisonproj-secret -o yaml \
   | grep -v -e 'creationTimestamp: ' -e 'resourceVersion: ' -e 'uid: ' \
   > "${UPLOAD_DIR}/certs/jettisonproj-secrets.yaml"
 # Back up secrets related to wavesmp (e.g. client ids)
