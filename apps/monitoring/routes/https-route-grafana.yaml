@@ -7,7 +7,7 @@ spec:
   parentRefs:
   - name: default-gateway
     namespace: default
-    sectionName: grafana-osoriano-gw
+    sectionName: wildcard-osoriano-gw
   hostnames:
   - grafana.osoriano.com
   rules:

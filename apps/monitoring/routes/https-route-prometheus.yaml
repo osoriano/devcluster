@@ -7,7 +7,7 @@ spec:
   parentRefs:
   - name: default-gateway
     namespace: default
-    sectionName: prometheus-osoriano-gw
+    sectionName: wildcard-osoriano-gw
   hostnames:
   - prometheus.osoriano.com
   rules:

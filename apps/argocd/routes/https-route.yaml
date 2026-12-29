@@ -7,7 +7,7 @@ spec:
   parentRefs:
   - name: default-gateway
     namespace: default
-    sectionName: argocd-osoriano-gw
+    sectionName: wildcard-osoriano-gw
   hostnames:
   - argocd.osoriano.com
   rules:

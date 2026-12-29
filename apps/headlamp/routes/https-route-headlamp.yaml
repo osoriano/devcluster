@@ -7,7 +7,7 @@ spec:
   parentRefs:
   - name: default-gateway
     namespace: default
-    sectionName: headlamp-osoriano-gw
+    sectionName: wildcard-osoriano-gw
   hostnames:
   - headlamp.osoriano.com
   rules:

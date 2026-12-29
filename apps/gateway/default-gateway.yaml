@@ -14,95 +14,7 @@ spec:
       namespaces:
         from: All
 
-  # jettisonproj listeners
-  - name: rollouts-demo-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "rollouts-demo.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: jettisonproj
-  - name: rollouts-demo-staging-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "rollouts-demo-staging.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: jettisonproj
-  - name: rollouts-demo-dev-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "rollouts-demo-dev.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: jettisonproj
-  - name: jettison-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "jettison.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: jettisonproj
-
-  # wavesmp listeners
-  - name: wavesmp-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "wavesmusicplayer.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: wavesmp
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: wavesmp
-  - name: www-wavesmp-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "www.wavesmusicplayer.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: wavesmp
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: wavesmp
-
-  # osoriano listeners
+  # HTTPS osoriano.com listener
   - name: osoriano-gw
     protocol: HTTPS
     port: 443
@@ -117,125 +29,48 @@ spec:
         selector:
           matchLabels:
             kubernetes.io/metadata.name: osoriano
-  - name: www-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "www.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: osoriano
 
-  # argocd listener
-  - name: argocd-osoriano-gw
+  # HTTPS *.osoriano.com listener
+  - name: wildcard-osoriano-gw
     protocol: HTTPS
     port: 443
-    hostname: "argocd.osoriano.com"
+    hostname: "*.osoriano.com"
     tls:
       certificateRefs:
       - kind: Secret
         name: osoriano
     allowedRoutes:
       namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: argocd
+        from: All
 
-  # argo (argo-workflows) listener
-  - name: argo-osoriano-gw
+  # HTTPS wavesmusicplayer.com listener
+  - name: wavesmp-gw
     protocol: HTTPS
     port: 443
-    hostname: "argo.osoriano.com"
+    hostname: "wavesmusicplayer.com"
     tls:
       certificateRefs:
       - kind: Secret
-        name: osoriano
+        name: wavesmp
     allowedRoutes:
       namespaces:
         from: Selector
         selector:
           matchLabels:
-            kubernetes.io/metadata.name: argo
+            kubernetes.io/metadata.name: wavesmp
 
-  # argo-events listener
-  - name: argo-github-osoriano-gw
+  # HTTPS *.wavesmusicplayer.com listener
+  - name: wildcard-wavesmp-gw
     protocol: HTTPS
     port: 443
-    hostname: "argo-github.osoriano.com"
+    hostname: "*.wavesmusicplayer.com"
     tls:
       certificateRefs:
       - kind: Secret
-        name: osoriano
+        name: wavesmp
     allowedRoutes:
       namespaces:
         from: Selector
         selector:
           matchLabels:
-            kubernetes.io/metadata.name: argo-events
-
-  # monitoring listeners
-  - name: alertmanager-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "alertmanager.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: monitoring
-  - name: grafana-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "grafana.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: monitoring
-  - name: prometheus-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "prometheus.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: monitoring
-
-  # kube-system listener
-  - name: headlamp-osoriano-gw
-    protocol: HTTPS
-    port: 443
-    hostname: "headlamp.osoriano.com"
-    tls:
-      certificateRefs:
-      - kind: Secret
-        name: osoriano
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            kubernetes.io/metadata.name: kube-system
+            kubernetes.io/metadata.name: wavesmp
