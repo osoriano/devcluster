@@ -14,8 +14,8 @@ spec:
     repoUrl: "https://github.com/jettisonproj/jettison-controller.git"
     # baseRef: "main" # Defaults to main
   steps:
-  - stepName: docker-build-test-publish
-    stepSource: DockerBuildTestPublish
+  - stepName: docker-build
+    stepSource: DockerBuild
     # dockerfilePath: Dockerfile # Defaults to Dockerfile
     # dockerContextDir: "" # Defaults to "" (root)
   - stepName: deploy-to-prod
@@ -25,4 +25,4 @@ spec:
     # baseRef: "master" # Defaults to main
     # pauseReason: "osoriano development"
     dependsOn:
-    - docker-build-test-publish
+    - docker-build

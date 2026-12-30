@@ -13,8 +13,8 @@ spec:
     repoUrl: "https://github.com/wavesmp/wavesmp.git"
     baseRef: "master" # Defaults to main
   steps:
-  - stepName: client-docker-build-test-publish
-    stepSource: DockerBuildTestPublish
+  - stepName: client-docker-build
+    stepSource: DockerBuild
     dockerContextDir: "client" # Defaults to "" (root)
     volumeMounts:
     - name: waves-client-web
@@ -23,8 +23,8 @@ spec:
     - name: waves-client-web
       secret:
         secretName: waves-client-web
-  - stepName: server-docker-build-test-publish
-    stepSource: DockerBuildTestPublish
+  - stepName: server-docker-build
+    stepSource: DockerBuild
     dockerContextDir: "server" # Defaults to "" (root)
     volumeMounts:
     - name: waves-server-rust-prod
@@ -39,7 +39,7 @@ spec:
     repoPath: "prod/client"
     # baseRef: "master" # Defaults to main
     dependsOn:
-      - client-docker-build-test-publish
+      - client-docker-build
   - stepName: server-deploy-to-prod
     stepSource: ArgoCD
     repoUrl: "https://github.com/wavesmp/wavesmp-argo-configs.git"
@@ -47,4 +47,4 @@ spec:
     # baseRef: "master" # Defaults to main
     # pauseReason: "osoriano development"
     dependsOn:
-      - server-docker-build-test-publish
+      - server-docker-build

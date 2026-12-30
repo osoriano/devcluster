@@ -12,8 +12,8 @@ spec:
     repoUrl: "https://github.com/wavesmp/wavesmp.git"
     # pullRequestEvents: [] # Defaults to opened, reopened, synchronize
   steps:
-  - stepName: client-docker-build-test
-    stepSource: DockerBuildTest
+  - stepName: client-docker-build
+    stepSource: DockerBuild
     dockerContextDir: "client" # Defaults to "" (root)
     volumeMounts:
     - name: waves-client-web
@@ -22,8 +22,8 @@ spec:
     - name: waves-client-web
       secret:
         secretName: waves-client-web
-  - stepName: server-docker-build-test
-    stepSource: DockerBuildTest
+  - stepName: server-docker
+    stepSource: DockerBuild
     dockerContextDir: "server" # Defaults to "" (root)
     volumeMounts:
     - name: waves-server-rust-prod

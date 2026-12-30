@@ -14,8 +14,8 @@ spec:
     repoUrl: "https://github.com/jettisonproj/deploy-steps.git"
     # baseRef: "master" # Defaults to main
   steps:
-  - stepName: deploy-step-argocd-publish
-    stepSource: DockerBuildTestPublish
+  - stepName: deploy-step-argocd-build
+    stepSource: DockerBuild
     dockerContextDir: "argocd" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-argocd-bump
@@ -26,10 +26,10 @@ spec:
     - "internal/workflowtemplates/workflowtemplates.go"
     - "testdata"
     dependsOn:
-    - deploy-step-argocd-publish
+    - deploy-step-argocd-build
 
-  - stepName: deploy-step-create-pr-publish
-    stepSource: DockerBuildTestPublish
+  - stepName: deploy-step-create-pr-build
+    stepSource: DockerBuild
     dockerContextDir: "create-pr" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-create-pr-bump
@@ -40,10 +40,10 @@ spec:
     - "internal/workflowtemplates/workflowtemplates.go"
     - "testdata"
     dependsOn:
-    - deploy-step-create-pr-publish
+    - deploy-step-create-pr-build
 
-  - stepName: deploy-step-docker-build-diff-check-publish
-    stepSource: DockerBuildTestPublish
+  - stepName: deploy-step-docker-build-diff-check-build
+    stepSource: DockerBuild
     dockerContextDir: "docker-build-diff-check" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-docker-build-diff-check-bump
@@ -54,10 +54,10 @@ spec:
     - "internal/workflowtemplates/workflowtemplates.go"
     - "testdata"
     dependsOn:
-    - deploy-step-docker-build-diff-check-publish
+    - deploy-step-docker-build-diff-check-build
 
-  - stepName: deploy-step-docker-build-publish
-    stepSource: DockerBuildTestPublish
+  - stepName: deploy-step-docker-build-build
+    stepSource: DockerBuild
     dockerContextDir: "docker-build" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-docker-build-bump
@@ -68,10 +68,10 @@ spec:
     - "internal/workflowtemplates/workflowtemplates.go"
     - "testdata"
     dependsOn:
-    - deploy-step-docker-build-publish
+    - deploy-step-docker-build-build
 
   - stepName: deploy-step-github-check-publish
-    stepSource: DockerBuildTestPublish
+    stepSource: DockerBuild
     dockerContextDir: "github-check" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-github-check-bump

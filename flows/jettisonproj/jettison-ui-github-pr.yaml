@@ -13,7 +13,7 @@ spec:
     repoUrl: "https://github.com/jettisonproj/jettison-ui.git"
     # pullRequestEvents: [] # Defaults to opened, reopened, synchronize
   steps:
-  - stepSource: DockerBuildTest
+  - stepSource: DockerBuild
     # dockerfilePath: Dockerfile # Defaults to Dockerfile
     # dockerContextDir: "" # Defaults to "" (root)
     artifacts:

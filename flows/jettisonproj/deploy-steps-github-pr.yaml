@@ -14,22 +14,22 @@ spec:
     # pullRequestEvents: [] # Defaults to opened, reopened, synchronize
   steps:
   - stepName: deploy-step-pr-argocd
-    stepSource: DockerBuildTest
+    stepSource: DockerBuild
     dockerContextDir: "argocd" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-pr-create-pr
-    stepSource: DockerBuildTest
+    stepSource: DockerBuild
     dockerContextDir: "create-pr" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-pr-docker-build-diff-check
-    stepSource: DockerBuildTest
+    stepSource: DockerBuild
     dockerContextDir: "docker-build-diff-check" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-pr-docker-build
-    stepSource: DockerBuildTest
+    stepSource: DockerBuild
     dockerContextDir: "docker-build" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
   - stepName: deploy-step-pr-github-check
-    stepSource: DockerBuildTest
+    stepSource: DockerBuild
     dockerContextDir: "github-check" # Defaults to "" (root)
     # dockerfilePath: Dockerfile # Defaults to <dockerContextDir>/Dockerfile
